@@ -57,7 +57,9 @@ small:
 
 Don't add tests that pass when the feature is absent (`if (!api) return`) — a
 test that can't fail is worse than none. CI (`.github/workflows/onexus-smoke.yml`)
-runs lint then these specs on every push/PR.
+runs lint then these specs on every push/PR. The one exception is
+`onexus-visual.spec.js`: its reference pictures are Windows-only, so it is skipped
+online. Run it on a Windows PC before you push a visual change.
 
 ## Linting and formatting
 

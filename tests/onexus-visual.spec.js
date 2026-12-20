@@ -4,6 +4,10 @@ const BASE = process.env.BASE_URL || "http://127.0.0.1:4173";
 const FLAGSHIP = "/samples/json/onexus_smart_access_flagship.json";
 const VISUAL_OPTIONS = { animations: "disabled", maxDiffPixelRatio: 0.025 };
 
+// The reference pictures were made on Windows. Fonts draw differently on other systems,
+// so the online run (Linux) reports these tests as skipped. Run them on a Windows PC.
+test.skip(process.platform !== "win32", "Reference pictures exist for Windows only");
+
 async function loadFlagship(page) {
     await page.goto(`${BASE}/index.html?ci=1`, { waitUntil: "load" });
     await page.waitForFunction(() => window.cy && window.onexusLoadGraph);
