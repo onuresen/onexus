@@ -7,7 +7,7 @@
  * hiding part of it. If either of these breaks, the app is genuinely broken.
  */
 
-const { test, expect } = require("playwright/test");
+const { test, expect } = require("./onexus-test");
 const fs = require("fs");
 
 const BASE = process.env.BASE_URL || "http://127.0.0.1:4173";

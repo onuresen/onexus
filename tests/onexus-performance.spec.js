@@ -1,4 +1,4 @@
-const { test, expect } = require("playwright/test");
+const { test, expect } = require("./onexus-test");
 
 const BASE = process.env.BASE_URL || "http://127.0.0.1:4173";
 

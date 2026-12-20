@@ -61,6 +61,10 @@ runs lint then these specs on every push/PR. The one exception is
 `onexus-visual.spec.js`: its reference pictures are Windows-only, so it is skipped
 online. Run it on a Windows PC before you push a visual change.
 
+Every spec imports `test` from `tests/onexus-test.js`. It replaces the MCP server on
+port 8765 with a silent stand-in, so tests never join a live session and pass
+whether or not the server is running.
+
 ## Linting and formatting
 
 ```bash
