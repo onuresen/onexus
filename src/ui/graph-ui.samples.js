@@ -170,11 +170,19 @@
         const params = new URLSearchParams(window.location.search);
         const requestedSample = params.get("sample");
         if (requestedSample) {
-            window.ONEXUS_SAMPLES.loadById(requestedSample, {
+            scriptsReady.then(() => window.ONEXUS_SAMPLES.loadById(requestedSample, {
                 scenario: params.get("scenario") || ""
-            });
+            }));
         }
     }
+
+    // This deferred script runs before the ones after it. A ?sample= graph must wait for
+    // them, or it can load before the story chooser is listening. The menu itself must not
+    // wait: the toolbar only collects it shortly after it starts.
+    const scriptsReady = new Promise((resolve) => {
+        if (document.readyState === "complete") resolve();
+        else document.addEventListener("DOMContentLoaded", () => setTimeout(resolve, 0), { once: true });
+    });
 
     async function boot() {
         const host = ensureHost();

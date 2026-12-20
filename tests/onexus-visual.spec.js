@@ -16,6 +16,8 @@ async function loadFlagship(page) {
         finally { window.applyLayout = applyLayout; }
     }, FLAGSHIP);
     await page.waitForFunction(() => window.cy.nodes().length === 40);
+    // A first flagship load always opens the chooser. Wait for it, so it cannot open after it is hidden.
+    await page.waitForFunction(() => document.querySelector("#onx-story-chooser")?.style.display === "flex");
     await page.waitForTimeout(700);
     await page.evaluate(() => {
         window.ONEXUS_SCENARIOS?.hideChooser?.();

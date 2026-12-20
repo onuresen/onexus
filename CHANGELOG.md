@@ -7,6 +7,11 @@ lives in `VERSION`; a release tag must match it (see `docs/RELEASING.md`).
 
 ## [Unreleased]
 
+### Fixed
+- **Shared sample links on a slow connection:** the sample loader could finish before
+  the story chooser was ready, so `?sample=` links loaded the graph but never opened
+  the chooser. A linked sample now waits until all deferred scripts have run.
+
 ### Added
 - **Window link** (`src/plugins/onexus-window-link.plugin.js`): an app that opens
   ONEXUS in a window (Object-Centric Drawing) can send a graph and selections and
