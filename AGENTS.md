@@ -2,6 +2,14 @@
 
 This file documents project conventions for Codex and other AI coding tools.
 
+## Work on `main`
+
+- Commit and push straight to `main`. No session branches, no pull requests.
+- This also holds for cloud sessions and worktrees that start on another branch. Push them with `git push origin HEAD:main`.
+- Before each push, run `git pull --rebase origin main`. If it conflicts, keep both sides' work. Never force-push.
+- Use a branch only when Onur asks for one. If a change looks risky, say so before you start.
+- A push to `main` updates the live site. Run `npm run lint` first. Then serve the app on port 4173 (see Running the project) and run `npm run test:smoke`.
+
 ## Project nature
 
 - **No build step.** ONEXUS is plain HTML + vanilla JavaScript served statically. Never add a bundler, transpiler, or module system.
